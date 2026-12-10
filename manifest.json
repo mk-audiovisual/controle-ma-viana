@@ -1,0 +1,121 @@
+{
+  "name": "Gerenciamento dos Sistemas MA-VIANA",
+  "short_name": "MA-VIANA",
+  "description": "Painel de acesso centralizado futurista para os sistemas MA-VIANA",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0a0e27",
+  "theme_color": "#00d4ff",
+  "dir": "ltr",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "categories": [
+    "business",
+    "productivity",
+    "utilities"
+  ],
+  "screenshots": [],
+  "shortcuts": [
+    {
+      "name": "Proposta de Locação",
+      "short_name": "Proposta",
+      "description": "Acessar o sistema de Proposta de Locação",
+      "url": "./?shortcut=proposta",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Contrato Compra/Venda",
+      "short_name": "Contratos",
+      "description": "Acessar sistema de contratos",
+      "url": "./?shortcut=contrato",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Controle de Medição",
+      "short_name": "Medição",
+      "description": "Acessar controle de medição",
+      "url": "./?shortcut=medicao",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "BOTA FORA",
+      "short_name": "Bota Fora",
+      "description": "Acessar o sistema de Bota Fora",
+      "url": "./?shortcut=bota-fora",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "PDF MA-VIANA",
+      "short_name": "PDF",
+      "description": "Acessar o assinador de PDF",
+      "url": "./?shortcut=pdf",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "PDS M.A.",
+      "short_name": "PDS",
+      "description": "Acessar o PDS M.A.",
+      "url": "./?shortcut=pds",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ],
+  "prefer_related_applications": false,
+  "related_applications": []
+}
