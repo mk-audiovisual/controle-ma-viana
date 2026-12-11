@@ -9,11 +9,6 @@ const AppState = {
     isOnline: navigator.onLine,
     systems: [
         {
-            name: 'Contrato Compra/Venda Máquina',
-            url: 'https://claudinhomaceio.github.io/CONTRATO-DE-COMPRA-E-VENDA-DE-MAQUINA-/',
-            icon: '📄'
-        },
-        {
             name: 'Controle de Medição (MA-VIANA)',
             url: 'https://mk-audiovisual.github.io/controle-de-medicao-ma-viana/',
             icon: '📏'
@@ -32,6 +27,11 @@ const AppState = {
             name: 'PDF MA-VIANA',
             url: 'https://mk-audiovisual.github.io/pdf-ma-viana/',
             icon: '✍️'
+        },
+        {
+            name: 'Contrato Compra/Venda Máquina',
+            url: 'https://mk-audiovisual.github.io/contrato-compra-venda-maquina/',
+            icon: '📄'
         }
     ]
 };
@@ -620,7 +620,7 @@ document.addEventListener('DOMContentLoaded', () => {
     try {
         var sc = new URLSearchParams(window.location.search).get('shortcut');
         if (sc) {
-            var mapa = { 'proposta': 'Proposta de Locação', 'contrato': 'Contrato Compra/Venda Máquina', 'medicao': 'Controle de Medição (MA-VIANA)', 'bota-fora': 'BOTA FORA', 'pdf': 'PDF MA-VIANA' };
+            var mapa = { 'proposta': 'Proposta de Locação', 'medicao': 'Controle de Medição (MA-VIANA)', 'bota-fora': 'BOTA FORA', 'pdf': 'PDF MA-VIANA', 'contrato': 'Contrato Compra/Venda Máquina' };
             var alvo = AppState.systems.find(function(s){ return s.name === mapa[sc]; });
             if (alvo) { setTimeout(function(){ openSystem(alvo); }, 1700); }
         }

@@ -56,18 +56,6 @@
       ]
     },
     {
-      "name": "Contrato Compra/Venda",
-      "short_name": "Contratos",
-      "description": "Acessar sistema de contratos",
-      "url": "./?shortcut=contrato",
-      "icons": [
-        {
-          "src": "icons/icon-192.png",
-          "sizes": "192x192"
-        }
-      ]
-    },
-    {
       "name": "Controle de Medição",
       "short_name": "Medição",
       "description": "Acessar controle de medição",
@@ -96,6 +84,18 @@
       "short_name": "PDF",
       "description": "Acessar o assinador de PDF",
       "url": "./?shortcut=pdf",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Contrato Compra/Venda Máquina",
+      "short_name": "Contrato",
+      "description": "Acessar o contrato de compra e venda de máquina",
+      "url": "./?shortcut=contrato",
       "icons": [
         {
           "src": "icons/icon-192.png",
