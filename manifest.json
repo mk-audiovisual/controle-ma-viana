@@ -102,18 +102,6 @@
           "sizes": "192x192"
         }
       ]
-    },
-    {
-      "name": "PDS M.A.",
-      "short_name": "PDS",
-      "description": "Acessar o PDS M.A.",
-      "url": "./?shortcut=pds",
-      "icons": [
-        {
-          "src": "icons/icon-192.png",
-          "sizes": "192x192"
-        }
-      ]
     }
   ],
   "prefer_related_applications": false,

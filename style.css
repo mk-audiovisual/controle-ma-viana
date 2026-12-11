@@ -6,6 +6,10 @@
 }
 
 :root {
+    /* A central é escura por desenho: declarar color-scheme evita que o
+       navegador aplique o "force-dark" do modo escuro do celular e
+       estrague as cores (texto preto que continua preto no fundo escuro). */
+    color-scheme: dark;
     /* Cores Futuristas */
     --bg-primary: #0a0e27;
     --bg-secondary: #0f1629;
@@ -548,6 +552,7 @@ body.system-view-active {
 .back-button:hover {
     background: var(--accent-primary);
     border-color: var(--accent-primary);
+    color: #0a0e27; /* branco sobre ciano = 1,77:1; escuro sobre ciano = 10,73:1 */
     box-shadow: var(--shadow-glow);
     transform: translateX(-3px);
 }
@@ -850,7 +855,9 @@ body.system-view-active {
     align-items: center;
     gap: 0.5rem;
     padding: 0.75rem 1.5rem;
-    background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+    /* Gradiente aprofundado: branco sobre #00d4ff = 1,77:1 (ilegível);
+       branco sobre #0077b6 = 4,87:1 e sobre #6d28d9 = 7,10:1 */
+    background: linear-gradient(135deg, #0077b6, #6d28d9);
     border: none;
     border-radius: 12px;
     color: var(--text-primary);
@@ -865,7 +872,7 @@ body.system-view-active {
 .install-button:hover {
     transform: translateY(-2px);
     box-shadow: var(--shadow-glow-strong);
-    background: linear-gradient(135deg, var(--accent-secondary), var(--accent-primary));
+    background: linear-gradient(135deg, #6d28d9, #0077b6);
 }
 
 .install-button:active {
@@ -909,7 +916,7 @@ body.system-view-active {
 .install-close:hover {
     background: var(--offline-color);
     border-color: var(--offline-color);
-    color: white;
+    color: #0a0e27; /* branco sobre #ff4757 = 3,34:1; escuro sobre #ff4757 = 5,69:1 */
     transform: rotate(90deg);
 }
 

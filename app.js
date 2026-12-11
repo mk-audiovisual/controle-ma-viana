@@ -535,7 +535,7 @@ function showNotification(message, type = 'info') {
         top: 20px;
         right: 20px;
         background: ${type === 'error' ? '#ff4757' : type === 'success' ? '#00ff88' : '#00d4ff'};
-        color: white;
+        color: #0a0e27;
         padding: 1rem 1.5rem;
         border-radius: 12px;
         box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
