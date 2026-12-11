@@ -114,6 +114,36 @@ function temSistema(sistemas, codigo){
   if(!sistemas) return false;
   return String(sistemas).split(",").map(function(s){ return s.trim(); }).indexOf(codigo) !== -1;
 }
+function ehAdminRegistro(registro, loginDigitado){
+  if(!registro) return false;
+  if(registro.admin === true) return true;
+  var login = String(registro.login || loginDigitado || "").trim().toLowerCase();
+  return login === "claudinho";
+}
+function temLoginComumDoSistema(lista){
+  /* A trava so acorda com login COMUM ativo deste sistema. Admin
+     (admin=true ou claudinho) sozinho NAO ativa a tela de login:
+     sem login comum, o sistema abre direto, como antes. O admin
+     continua na lista em cache para entrar (com senha) quando um
+     login comum ativar a trava. */
+  return (lista || []).some(function(x){
+    return !!x && x.ativo === true && !ehAdminRegistro(x) && temSistema(x.sistemas, APP);
+  });
+}
+function fetchJsonComAdmin(url){
+  /* Pede tambem a coluna admin (administrador mestre). Se ela ainda nao
+     existir na tabela logins, o PostgREST responde erro: tenta de novo
+     sem a coluna, sem quebrar o login comum. */
+  return fetchTimeout(url, { headers: headers() }, 5000)
+    .then(function(r){
+      if(r.ok) return r.json();
+      if(url.indexOf(",admin") !== -1){
+        return fetchTimeout(url.replace(",admin", ""), { headers: headers() }, 5000)
+          .then(function(r2){ if(!r2.ok) throw new Error("http " + r2.status); return r2.json(); });
+      }
+      throw new Error("http " + r.status);
+    });
+}
 function sessaoValida(){
   var s = lsGet(SES_KEY);
   return !!(s && s.nome && s.exp && Date.now() < s.exp);
@@ -131,10 +161,13 @@ function registrarFalha(){
   lsSet(BLOQ_KEY, b);
   return bloqueioAtivo();
 }
-function validarLogin(registro, senhaHash){
+function validarLogin(registro, senhaHash, loginDigitado){
   if(!registro) return false;
   if(registro.ativo !== true) return false;
-  if(!temSistema(registro.sistemas, APP)) return false;
+  /* Administrador mestre entra em qualquer sistema, mesmo sem o codigo
+     na lista sistemas; a senha continua obrigatoria. Esta Central nao
+     tem restricao de abas por login: quem entra ve todos os cartoes. */
+  if(!ehAdminRegistro(registro, loginDigitado) && !temSistema(registro.sistemas, APP)) return false;
   return String(registro.senha_hash || "") === String(senhaHash || "");
 }
 function entrar(){
@@ -148,25 +181,24 @@ function entrar(){
   btn.disabled = true; btn.textContent = "Entrando...";
   errEl.textContent = "";
   sha256hex(login + "|" + senha).then(function(hash){
-    return fetchTimeout(SB_URL + "/rest/v1/logins?login=eq." + encodeURIComponent(login) + "&select=senha_hash,sistemas,ativo,nome", { headers: headers() }, 5000)
-      .then(function(r){ if(!r.ok) throw new Error("http " + r.status); return r.json(); })
+    return fetchJsonComAdmin(SB_URL + "/rest/v1/logins?login=eq." + encodeURIComponent(login) + "&select=senha_hash,sistemas,ativo,nome,admin")
       .then(function(rows){
         var reg = (rows && rows[0]) || null;
-        if(validarLogin(reg, hash)){ return { ok: true, nome: reg.nome }; }
+        if(validarLogin(reg, hash, login)){ return { ok: true, nome: reg.nome, admin: ehAdminRegistro(reg, login) }; }
         return { ok: false };
       })
       .catch(function(){
         var cache = lsGet(LOGINS_KEY) || [];
         var reg2 = null;
         for(var i = 0; i < cache.length; i++){ if(cache[i].login === login){ reg2 = cache[i]; break; } }
-        if(reg2 && validarLogin(reg2, hash)){ return { ok: true, nome: reg2.nome, offline: true }; }
+        if(reg2 && validarLogin(reg2, hash, login)){ return { ok: true, nome: reg2.nome, admin: ehAdminRegistro(reg2, login), offline: true }; }
         if(!reg2){ throw new Error("sem-conexao"); }
         return { ok: false };
       });
   }).then(function(res){
     btn.disabled = false; btn.textContent = "Entrar";
     if(res && res.ok){
-      lsSet(SES_KEY, { nome: res.nome, exp: Date.now() + SES_HORAS * 3600 * 1000 });
+      lsSet(SES_KEY, { nome: res.nome, login: login, exp: Date.now() + SES_HORAS * 3600 * 1000, admin: res.admin === true });
       liberar();
     } else {
       var m = registrarFalha();
@@ -229,19 +261,31 @@ function main(){
         return;
       }
       if(sessaoValida()){ liberar(); return; }
-      return fetchTimeout(SB_URL + "/rest/v1/logins?ativo=eq.true&select=login,senha_hash,sistemas,ativo,nome", { headers: headers() }, 5000)
-        .then(function(r){ if(!r.ok) throw new Error("http " + r.status); return r.json(); })
+      return fetchJsonComAdmin(SB_URL + "/rest/v1/logins?ativo=eq.true&select=login,senha_hash,sistemas,ativo,nome,admin")
         .then(function(rows){
-          var lista = (rows || []).filter(function(x){ return temSistema(x.sistemas, APP); });
-          var temLogin = lista.length > 0;
+          var lista = (rows || []).filter(function(x){ return temSistema(x.sistemas, APP) || ehAdminRegistro(x); });
+          /* lista guarda tambem o admin (cache offline), mas quem
+             decide a trava e so o login comum ativo do sistema. */
+          var temLogin = temLoginComumDoSistema(lista);
           lsSet(TRAVA_KEY, { travado: false, temLogin: temLogin, ts: Date.now() });
           if(temLogin){ lsSet(LOGINS_KEY, lista); show("mk-gate-login"); }
           else { lsDel(LOGINS_KEY); liberar(); }
         })
         .catch(function(){
+          /* Offline: decide pela lista em cache quando ela existe
+             (corrige temLogin antigo gravado so por causa do admin);
+             sem lista, vale o ultimo temLogin conhecido. */
           var c2 = lsGet(TRAVA_KEY) || {};
-          if(c2.temLogin === true){ show("mk-gate-login"); }
-          else { liberar(); }
+          var cacheLogins = lsGet(LOGINS_KEY);
+          var temLoginCache = (Array.isArray(cacheLogins) && cacheLogins.length)
+            ? temLoginComumDoSistema(cacheLogins)
+            : c2.temLogin === true;
+          if(temLoginCache){ show("mk-gate-login"); }
+          else {
+            lsSet(TRAVA_KEY, { travado: false, temLogin: false, ts: Date.now() });
+            lsDel(LOGINS_KEY);
+            liberar();
+          }
         });
     })
     .catch(function(){ liberar(); });
