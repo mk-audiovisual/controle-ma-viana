@@ -1,6 +1,6 @@
 // Nome do cache
-const CACHE_NAME = 'ma-viana-pwa-v4';
-const RUNTIME_CACHE = 'ma-viana-runtime-v4';
+const CACHE_NAME = 'ma-viana-pwa-v5';
+const RUNTIME_CACHE = 'ma-viana-runtime-v5';
 
 // Arquivos essenciais para cache (shell do app)
 const STATIC_ASSETS = [

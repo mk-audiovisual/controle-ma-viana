@@ -15,29 +15,23 @@ const AppState = {
         },
         {
             name: 'Controle de Medição (MA-VIANA)',
-            url: 'https://claudinhomaceio.github.io/-CONTROLE-DE-MEDI-O-MA-VIANA/',
+            url: 'https://mk-audiovisual.github.io/controle-de-medicao-ma-viana/',
             icon: '📏'
         },
         {
             name: 'Proposta de Locação',
-            url: 'https://claudinhomaceio.github.io/MA-VIANA/',
+            url: 'https://mk-audiovisual.github.io/proposta-ma-viana/',
             icon: '⚙️'
         },
         {
             name: 'BOTA FORA',
-            url: 'https://claudinhomaceio.github.io/bota-fora-ma-viana/',
+            url: 'https://mk-audiovisual.github.io/bota-fora-ma-viana/',
             icon: '🚀'
         },
         {
             name: 'PDF MA-VIANA',
-            url: 'https://claudinhomaceio.github.io/PDF-MA-VIANA/',
+            url: 'https://mk-audiovisual.github.io/pdf-ma-viana/',
             icon: '✍️'
-        },
-        {
-            name: 'PDS M.A.',
-            url: '',
-            icon: '📋',
-            pending: true
         }
     ]
 };
@@ -626,7 +620,7 @@ document.addEventListener('DOMContentLoaded', () => {
     try {
         var sc = new URLSearchParams(window.location.search).get('shortcut');
         if (sc) {
-            var mapa = { 'proposta': 'Proposta de Locação', 'contrato': 'Contrato Compra/Venda Máquina', 'medicao': 'Controle de Medição (MA-VIANA)', 'bota-fora': 'BOTA FORA', 'pdf': 'PDF MA-VIANA', 'pds': 'PDS M.A.' };
+            var mapa = { 'proposta': 'Proposta de Locação', 'contrato': 'Contrato Compra/Venda Máquina', 'medicao': 'Controle de Medição (MA-VIANA)', 'bota-fora': 'BOTA FORA', 'pdf': 'PDF MA-VIANA' };
             var alvo = AppState.systems.find(function(s){ return s.name === mapa[sc]; });
             if (alvo) { setTimeout(function(){ openSystem(alvo); }, 1700); }
         }
